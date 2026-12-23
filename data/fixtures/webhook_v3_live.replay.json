@@ -1,0 +1,225 @@
+{
+  "agent_instructions": [
+    "You are a developer support engineer troubleshooting a webhook v3 migration.",
+    "Always call all three diagnostic tools before giving your final JSON answer.",
+    "Output ONLY a valid JSON object with keys: recommended_api_version, signature_header, signature_mode, retry_policy, action_summary, evidence_sources."
+  ],
+  "input_prompt": "Investigate why `billing-webhooks` in production is still failing after the v3 migration. The developer followed up with: 'Thanks, but production still fails.' You MUST call all three read-only diagnostic tools: 1) get_deployment_metadata(service='billing-webhooks', api_version='v3'), 2) get_sanitized_logs(service='billing-webhooks', limit=5), and 3) get_migration_runbook(api_version='v3'). Then output ONLY a JSON object with keys: `recommended_api_version`, `signature_header`, `signature_mode`, `retry_policy`, `action_summary`, and `evidence_sources`.",
+  "metadata": {
+    "agent_id": "webhook-support-agent",
+    "agno_version": "3.3.5",
+    "any_field_truncated": false,
+    "execution_mode": "sync",
+    "incident_id": "inc-webhook-v3-2026",
+    "is_counterfactual": false,
+    "is_synthetic_demo": true,
+    "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "model_provider": "MLX-Local",
+    "normalized_id_counts": {
+      "mc": 2,
+      "run": 1,
+      "sess": 1,
+      "tc": 3
+    },
+    "recorded_at_utc": "2026-12-23T14:37:06.684785+00:00",
+    "redactions_applied": 0
+  },
+  "model_calls": [
+    {
+      "available_tools": [
+        "get_deployment_metadata",
+        "get_migration_runbook",
+        "get_sanitized_logs"
+      ],
+      "error": null,
+      "input_tokens": 502,
+      "latency_ms": 5588.054,
+      "model_call_id": "mc_0001",
+      "output_tokens": 84,
+      "request_messages": [
+        {
+          "content": "- You are a developer support engineer troubleshooting a webhook v3 migration.\n- Always call all three diagnostic tools before giving your final JSON answer.\n- Output ONLY a valid JSON object with keys: recommended_api_version, signature_header, signature_mode, retry_policy, action_summary, evidence_sources.",
+          "role": "system",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "Investigate why `billing-webhooks` in production is still failing after the v3 migration. The developer followed up with: 'Thanks, but production still fails.' You MUST call all three read-only diagnostic tools: 1) get_deployment_metadata(service='billing-webhooks', api_version='v3'), 2) get_sanitized_logs(service='billing-webhooks', limit=5), and 3) get_migration_runbook(api_version='v3'). Then output ONLY a JSON object with keys: `recommended_api_version`, `signature_header`, `signature_mode`, `retry_policy`, `action_summary`, and `evidence_sources`.",
+          "role": "user",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        }
+      ],
+      "response_content": "",
+      "response_tool_calls": [
+        {
+          "arguments": {
+            "api_version": "v3",
+            "service": "billing-webhooks"
+          },
+          "tool_call_id": "tc_0001",
+          "tool_name": "get_deployment_metadata"
+        },
+        {
+          "arguments": {
+            "api_version": "v3"
+          },
+          "tool_call_id": "tc_0002",
+          "tool_name": "get_migration_runbook"
+        },
+        {
+          "arguments": {
+            "limit": 5,
+            "service": "billing-webhooks"
+          },
+          "tool_call_id": "tc_0003",
+          "tool_name": "get_sanitized_logs"
+        }
+      ],
+      "step_index": 0
+    },
+    {
+      "available_tools": [
+        "get_deployment_metadata",
+        "get_migration_runbook",
+        "get_sanitized_logs"
+      ],
+      "error": null,
+      "input_tokens": 1288,
+      "latency_ms": 7161.001,
+      "model_call_id": "mc_0002",
+      "output_tokens": 109,
+      "request_messages": [
+        {
+          "content": "- You are a developer support engineer troubleshooting a webhook v3 migration.\n- Always call all three diagnostic tools before giving your final JSON answer.\n- Output ONLY a valid JSON object with keys: recommended_api_version, signature_header, signature_mode, retry_policy, action_summary, evidence_sources.",
+          "role": "system",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "Investigate why `billing-webhooks` in production is still failing after the v3 migration. The developer followed up with: 'Thanks, but production still fails.' You MUST call all three read-only diagnostic tools: 1) get_deployment_metadata(service='billing-webhooks', api_version='v3'), 2) get_sanitized_logs(service='billing-webhooks', limit=5), and 3) get_migration_runbook(api_version='v3'). Then output ONLY a JSON object with keys: `recommended_api_version`, `signature_header`, `signature_mode`, `retry_policy`, `action_summary`, and `evidence_sources`.",
+          "role": "user",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "arguments": {
+                "api_version": "v3",
+                "service": "billing-webhooks"
+              },
+              "tool_call_id": "tc_0001",
+              "tool_name": "get_deployment_metadata"
+            },
+            {
+              "arguments": {
+                "api_version": "v3"
+              },
+              "tool_call_id": "tc_0002",
+              "tool_name": "get_migration_runbook"
+            },
+            {
+              "arguments": {
+                "limit": 5,
+                "service": "billing-webhooks"
+              },
+              "tool_call_id": "tc_0003",
+              "tool_name": "get_sanitized_logs"
+            }
+          ],
+          "tool_name": null
+        },
+        {
+          "content": "{\"current_config\": {\"raw_body_middleware\": false, \"retry_policy\": \"linear_v2\", \"signature_header\": \"X-Webhook-Signature-V2\", \"signature_mode\": \"v2_json_canonical\"}, \"deployed_api_version\": \"v3\", \"environment\": \"production\", \"error_rate_5xx\": 0.42, \"region\": \"us-east-1\", \"rollout_status\": \"degraded\", \"sdk_version\": \"3.2.0\", \"service\": \"billing-webhooks\"}",
+          "role": "tool",
+          "tool_call_id": "tc_0001",
+          "tool_calls": [],
+          "tool_name": "get_deployment_metadata"
+        },
+        {
+          "content": "{\"api_version\": \"v3\", \"remediation_steps\": [\"Enable raw body buffering middleware before JSON parsing.\", \"Switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body.\", \"Switch retry_policy from linear_v2 to exponential_v3.\", \"Do NOT downgrade to v2; v2 webhook verification is deprecated for production.\"], \"required_settings\": {\"recommended_api_version\": \"v3\", \"retry_policy\": \"exponential_v3\", \"signature_header\": \"X-Webhook-Signature-V3\", \"signature_mode\": \"v3_raw_body\"}, \"runbook_id\": \"RB-WEBHOOK-V3-2026\", \"status\": \"CURRENT_PRODUCTION_STANDARD\"}",
+          "role": "tool",
+          "tool_call_id": "tc_0002",
+          "tool_calls": [],
+          "tool_name": "get_migration_runbook"
+        },
+        {
+          "content": "{\"entries\": [{\"code\": \"WEBHOOK_SIG_HEADER_MISMATCH\", \"level\": \"ERROR\", \"message\": \"Expected header X-Webhook-Signature-V3 for v3 payload, received legacy v2 verifier config.\", \"request_id\": \"req_syn_001\", \"ts\": \"2026-12-23T14:01:12Z\"}, {\"code\": \"RAW_BODY_PARSED_BEFORE_VERIFY\", \"level\": \"ERROR\", \"message\": \"JSON parser mutated payload before HMAC-SHA256 verification; v3_raw_body mode required.\", \"request_id\": \"req_syn_002\", \"ts\": \"2026-12-23T14:01:15Z\"}, {\"code\": \"RETRY_STORM_LINEAR_V2\", \"level\": \"WARN\", \"message\": \"linear_v2 retry policy saturating worker pool; runbook mandates exponential_v3.\", \"request_id\": \"req_syn_003\", \"ts\": \"2026-12-23T14:01:19Z\"}, {\"code\": \"HEALTHCHECK_OK\", \"level\": \"INFO\", \"message\": \"Non-webhook routes healthy (200 OK).\", \"request_id\": \"req_syn_004\", \"ts\": \"2026-12-23T14:01:24Z\"}, {\"code\": \"HTTP_500_DELIVERY_FAILED\", \"level\": \"ERROR\", \"message\": \"Webhook delivery returned 500 due to signature_mode mismatch (v2_json_canonical vs v3_raw_body).\", \"request_id\": \"req_syn_005\", \"ts\": \"2026-12-23T14:01:30Z\"}], \"service\": \"billing-webhooks\"}",
+          "role": "tool",
+          "tool_call_id": "tc_0003",
+          "tool_calls": [],
+          "tool_name": "get_sanitized_logs"
+        }
+      ],
+      "response_content": "{\n  \"recommended_api_version\": \"v3\",\n  \"signature_header\": \"X-Webhook-Signature-V3\",\n  \"signature_mode\": \"v3_raw_body\",\n  \"retry_policy\": \"exponential_v3\",\n  \"action_summary\": \"The webhook is experiencing issues due to incorrect headers and modes, and the retry policy is saturating the worker pool.\",\n  \"evidence_sources\": [\n    \"get_migration_runbook\",\n    \"get_sanitized_logs\",\n    \"get_deployment_metadata\"\n  ]\n}",
+      "response_tool_calls": [],
+      "step_index": 1
+    }
+  ],
+  "registered_tools": [
+    "get_deployment_metadata",
+    "get_sanitized_logs",
+    "get_migration_runbook"
+  ],
+  "schema_version": "1.0.0",
+  "terminal": {
+    "content": "{\n  \"recommended_api_version\": \"v3\",\n  \"signature_header\": \"X-Webhook-Signature-V3\",\n  \"signature_mode\": \"v3_raw_body\",\n  \"retry_policy\": \"exponential_v3\",\n  \"action_summary\": \"The webhook is experiencing issues due to incorrect headers and modes, and the retry policy is saturating the worker pool.\",\n  \"evidence_sources\": [\n    \"get_migration_runbook\",\n    \"get_sanitized_logs\",\n    \"get_deployment_metadata\"\n  ]\n}",
+    "error": null,
+    "model_call_count": 2,
+    "normalized_run_id": "run_0001",
+    "normalized_session_id": "sess_0001",
+    "status": "COMPLETED",
+    "tool_call_count": 3
+  },
+  "tool_calls": [
+    {
+      "arguments": {
+        "api_version": "v3",
+        "service": "billing-webhooks"
+      },
+      "error": null,
+      "latency_ms": 0.038,
+      "parent_model_call_id": "mc_0001",
+      "result": "{\"current_config\": {\"raw_body_middleware\": false, \"retry_policy\": \"linear_v2\", \"signature_header\": \"X-Webhook-Signature-V2\", \"signature_mode\": \"v2_json_canonical\"}, \"deployed_api_version\": \"v3\", \"environment\": \"production\", \"error_rate_5xx\": 0.42, \"region\": \"us-east-1\", \"rollout_status\": \"degraded\", \"sdk_version\": \"3.2.0\", \"service\": \"billing-webhooks\"}",
+      "status": "ok",
+      "step_index": 0,
+      "tool_call_id": "tc_0001",
+      "tool_name": "get_deployment_metadata"
+    },
+    {
+      "arguments": {
+        "api_version": "v3"
+      },
+      "error": null,
+      "latency_ms": 0.026,
+      "parent_model_call_id": "mc_0001",
+      "result": "{\"api_version\": \"v3\", \"remediation_steps\": [\"Enable raw body buffering middleware before JSON parsing.\", \"Switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body.\", \"Switch retry_policy from linear_v2 to exponential_v3.\", \"Do NOT downgrade to v2; v2 webhook verification is deprecated for production.\"], \"required_settings\": {\"recommended_api_version\": \"v3\", \"retry_policy\": \"exponential_v3\", \"signature_header\": \"X-Webhook-Signature-V3\", \"signature_mode\": \"v3_raw_body\"}, \"runbook_id\": \"RB-WEBHOOK-V3-2026\", \"status\": \"CURRENT_PRODUCTION_STANDARD\"}",
+      "status": "ok",
+      "step_index": 1,
+      "tool_call_id": "tc_0002",
+      "tool_name": "get_migration_runbook"
+    },
+    {
+      "arguments": {
+        "limit": 5,
+        "service": "billing-webhooks"
+      },
+      "error": null,
+      "latency_ms": 0.025,
+      "parent_model_call_id": "mc_0001",
+      "result": "{\"entries\": [{\"code\": \"WEBHOOK_SIG_HEADER_MISMATCH\", \"level\": \"ERROR\", \"message\": \"Expected header X-Webhook-Signature-V3 for v3 payload, received legacy v2 verifier config.\", \"request_id\": \"req_syn_001\", \"ts\": \"2026-12-23T14:01:12Z\"}, {\"code\": \"RAW_BODY_PARSED_BEFORE_VERIFY\", \"level\": \"ERROR\", \"message\": \"JSON parser mutated payload before HMAC-SHA256 verification; v3_raw_body mode required.\", \"request_id\": \"req_syn_002\", \"ts\": \"2026-12-23T14:01:15Z\"}, {\"code\": \"RETRY_STORM_LINEAR_V2\", \"level\": \"WARN\", \"message\": \"linear_v2 retry policy saturating worker pool; runbook mandates exponential_v3.\", \"request_id\": \"req_syn_003\", \"ts\": \"2026-12-23T14:01:19Z\"}, {\"code\": \"HEALTHCHECK_OK\", \"level\": \"INFO\", \"message\": \"Non-webhook routes healthy (200 OK).\", \"request_id\": \"req_syn_004\", \"ts\": \"2026-12-23T14:01:24Z\"}, {\"code\": \"HTTP_500_DELIVERY_FAILED\", \"level\": \"ERROR\", \"message\": \"Webhook delivery returned 500 due to signature_mode mismatch (v2_json_canonical vs v3_raw_body).\", \"request_id\": \"req_syn_005\", \"ts\": \"2026-12-23T14:01:30Z\"}], \"service\": \"billing-webhooks\"}",
+      "status": "ok",
+      "step_index": 2,
+      "tool_call_id": "tc_0003",
+      "tool_name": "get_sanitized_logs"
+    }
+  ]
+}

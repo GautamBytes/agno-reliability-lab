@@ -1,0 +1,151 @@
+{
+  "created_at_utc": "2026-12-23T14:42:09.388383+00:00",
+  "fetch_and_missingness": {
+    "api_errors": [
+      {
+        "detail": "{\"message\":\"API rate limit exceeded for [ip]. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"http",
+        "page": 1,
+        "repo": "django/django",
+        "status": 403
+      },
+      {
+        "detail": "{\"message\":\"API rate limit exceeded for [ip]. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"documentation_url\":\"http",
+        "page": 1,
+        "repo": "tiangolo/typer",
+        "status": 403
+      }
+    ],
+    "dropped_bots": 0,
+    "dropped_empty_or_too_long": 0,
+    "dropped_first_comment_no_prior": 535,
+    "repos_queried": [
+      {
+        "comments_fetched": 103,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "fastapi/fastapi"
+      },
+      {
+        "comments_fetched": 21,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "pydantic/pydantic"
+      },
+      {
+        "comments_fetched": 280,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "pytest-dev/pytest"
+      },
+      {
+        "comments_fetched": 291,
+        "from_cache": true,
+        "license": "BSD-3-Clause",
+        "repo": "encode/httpx"
+      },
+      {
+        "comments_fetched": 108,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "tiangolo/sqlmodel"
+      },
+      {
+        "comments_fetched": 52,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "astral-sh/ruff"
+      },
+      {
+        "comments_fetched": 300,
+        "from_cache": true,
+        "license": "BSD-3-Clause",
+        "repo": "pallets/flask"
+      },
+      {
+        "comments_fetched": 295,
+        "from_cache": true,
+        "license": "Apache-2.0",
+        "repo": "psf/requests"
+      },
+      {
+        "comments_fetched": 54,
+        "from_cache": true,
+        "license": "Apache-2.0",
+        "repo": "streamlit/streamlit"
+      },
+      {
+        "comments_fetched": 161,
+        "from_cache": true,
+        "license": "MIT",
+        "repo": "sqlalchemy/sqlalchemy"
+      },
+      {
+        "comments_fetched": 0,
+        "license": "BSD-3-Clause",
+        "repo": "django/django"
+      },
+      {
+        "comments_fetched": 0,
+        "license": "MIT",
+        "repo": "tiangolo/typer"
+      },
+      {
+        "comments_fetched": 338,
+        "license": "CC-BY-SA-4.0",
+        "repo": "discuss.python.org/python-help"
+      }
+    ],
+    "total_comments_fetched": 338
+  },
+  "labeling_notice": "Initial labels carry `label_source='rubric_reviewed_agent'` based strictly on prior context and are NEVER labeled as human. Use the CLI or UI reviewer workflow to record `human_reviewed` labels.",
+  "licenses": [
+    "astral-sh/ruff (MIT)",
+    "discuss.python.org/python-help (CC-BY-SA-4.0)",
+    "encode/httpx (BSD-3-Clause)",
+    "fastapi/fastapi (MIT)",
+    "pallets/flask (BSD-3-Clause)",
+    "psf/requests (Apache-2.0)",
+    "pydantic/pydantic (MIT)",
+    "pytest-dev/pytest (MIT)",
+    "sqlalchemy/sqlalchemy (MIT)",
+    "streamlit/streamlit (Apache-2.0)",
+    "tiangolo/sqlmodel (MIT)"
+  ],
+  "proxy_notice": "Public GitHub issue follow-up comments from MIT/BSD-3/Apache-2.0 repositories are used as an open, redistributable proxy for Slack developer-support threads. No private Slack data is included.",
+  "schema_version": "1.0.0",
+  "split_label_counts": {
+    "locked_test": {
+      "ambiguous": 117,
+      "needs_reply": 173,
+      "no_reply": 22
+    },
+    "pilot": {
+      "ambiguous": 26,
+      "needs_reply": 35,
+      "no_reply": 0
+    },
+    "tuning": {
+      "ambiguous": 71,
+      "needs_reply": 72,
+      "no_reply": 21
+    }
+  },
+  "split_sample_counts": {
+    "locked_test": 312,
+    "pilot": 61,
+    "tuning": 164
+  },
+  "split_sha256_hashes": {
+    "locked_test": "c983bb2ceaae6070d82c047a4cde887e4c3048b7d4814e9f63743c0b98b6a800",
+    "pilot": "10dbfd2467e0182b9c5d1cfa97107b4fdb6faa1d713714fef2ecbe0d5a21c216",
+    "tuning": "ee6aa7646b7c080b64ee5c27119e7729b21c5247db9e26381262142ad59f7715"
+  },
+  "split_thread_counts": {
+    "locked_test": 116,
+    "pilot": 26,
+    "tuning": 77
+  },
+  "thread_leakage_verified": true,
+  "total_samples": 537,
+  "total_threads": 219
+}

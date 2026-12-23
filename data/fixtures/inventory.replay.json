@@ -1,0 +1,144 @@
+{
+  "agent_instructions": [
+    "Report stock."
+  ],
+  "input_prompt": "How many A17 units are in the north warehouse?",
+  "metadata": {
+    "agent_id": "inventory",
+    "agno_version": "3.3.5",
+    "any_field_truncated": false,
+    "execution_mode": "sync",
+    "incident_id": null,
+    "is_counterfactual": false,
+    "is_synthetic_demo": true,
+    "model_id": "scripted-inventory",
+    "model_provider": "Scripted",
+    "normalized_id_counts": {
+      "mc": 2,
+      "run": 1,
+      "sess": 1,
+      "tc": 1
+    },
+    "recorded_at_utc": "2026-12-23T18:38:57.079092+00:00",
+    "redactions_applied": 0
+  },
+  "model_calls": [
+    {
+      "available_tools": [
+        "check_stock"
+      ],
+      "error": null,
+      "input_tokens": 0,
+      "latency_ms": 0.024,
+      "model_call_id": "mc_0001",
+      "output_tokens": 0,
+      "request_messages": [
+        {
+          "content": "Report stock.",
+          "role": "system",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "How many A17 units are in the north warehouse?",
+          "role": "user",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        }
+      ],
+      "response_content": "",
+      "response_tool_calls": [
+        {
+          "arguments": {
+            "sku": "A17"
+          },
+          "tool_call_id": "tc_0001",
+          "tool_name": "check_stock"
+        }
+      ],
+      "step_index": 0
+    },
+    {
+      "available_tools": [
+        "check_stock"
+      ],
+      "error": null,
+      "input_tokens": 0,
+      "latency_ms": 0.007,
+      "model_call_id": "mc_0002",
+      "output_tokens": 0,
+      "request_messages": [
+        {
+          "content": "Report stock.",
+          "role": "system",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "How many A17 units are in the north warehouse?",
+          "role": "user",
+          "tool_call_id": null,
+          "tool_calls": [],
+          "tool_name": null
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "arguments": {
+                "sku": "A17"
+              },
+              "tool_call_id": "tc_0001",
+              "tool_name": "check_stock"
+            }
+          ],
+          "tool_name": null
+        },
+        {
+          "content": "north has 7 units of A17.",
+          "role": "tool",
+          "tool_call_id": "tc_0001",
+          "tool_calls": [],
+          "tool_name": "check_stock"
+        }
+      ],
+      "response_content": "north has 7 units of A17.",
+      "response_tool_calls": [],
+      "step_index": 1
+    }
+  ],
+  "registered_tools": [
+    "check_stock"
+  ],
+  "schema_version": "1.0.0",
+  "terminal": {
+    "content": "north has 7 units of A17.",
+    "error": null,
+    "model_call_count": 2,
+    "normalized_run_id": "run_0001",
+    "normalized_session_id": "sess_0001",
+    "status": "COMPLETED",
+    "tool_call_count": 1
+  },
+  "tool_calls": [
+    {
+      "arguments": {
+        "sku": "A17",
+        "warehouse": "north"
+      },
+      "error": null,
+      "latency_ms": 0.004,
+      "parent_model_call_id": "mc_0001",
+      "result": "north has 7 units of A17.",
+      "status": "ok",
+      "step_index": 0,
+      "tool_call_id": "tc_0001",
+      "tool_name": "check_stock"
+    }
+  ]
+}

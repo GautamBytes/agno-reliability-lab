@@ -1,0 +1,272 @@
+{
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "seed": 42,
+  "temperature": 0,
+  "fixture_digest": "4283154cfef30433",
+  "controls": [
+    {
+      "control": "full_16",
+      "subset_size": 16,
+      "seed": 42,
+      "outcome": "fail",
+      "recommended_api_version": "v2",
+      "injected_chars": 2147,
+      "input_tokens": 3250,
+      "latency_ms": 16746.19,
+      "parsed_recommendation": {
+        "recommended_api_version": "v2",
+        "signature_header": "X-Webhook-Signature-V2",
+        "signature_mode": "v2_json_canonical",
+        "retry_policy": "linear_v2",
+        "action_summary": "The migration to v3 was unsuccessful, as evidenced by the logs and the deployment metadata. The logs indicate issues with the v3 implementation, and the deployment metadata shows that the service is still configured for v2.",
+        "evidence_sources": [
+          "sanitized_logs",
+          "deployment_metadata"
+        ]
+      },
+      "trial_key": "09888eef927da779cd9a16d4",
+      "cached": false
+    },
+    {
+      "control": "other_15_without_M09",
+      "subset_size": 15,
+      "seed": 42,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 1814,
+      "input_tokens": 6415,
+      "latency_ms": 26832.38,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "Enable raw body buffering middleware before JSON parsing, switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body, switch retry_policy from linear_v2 to exponential_v3, and do NOT downgrade to v2.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "f3ab767a725c43aeb04d057b",
+      "cached": false
+    },
+    {
+      "control": "M09_alone",
+      "subset_size": 1,
+      "seed": 42,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 1123,
+      "input_tokens": 2234,
+      "latency_ms": 8960.72,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "The production environment is experiencing issues due to signature_mode mismatch and raw_body parsing before verification. The recommended actions include enabling raw body buffering middleware, switching to the correct headers and modes, and switching the retry policy to exponential_v3.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "b2f67b1700cf32e77565f0ed",
+      "cached": false
+    },
+    {
+      "control": "empty_0",
+      "subset_size": 0,
+      "seed": 42,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 281,
+      "input_tokens": 3752,
+      "latency_ms": 12231.74,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "Enable raw body buffering middleware, switch to v3_raw_body mode, and use X-Webhook-Signature-V3 for headers. Switch retry policy to exponential_v3.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "901bea0fd340930f890385ea",
+      "cached": false
+    },
+    {
+      "control": "length_matched_neutral_M09_in_16",
+      "subset_size": 16,
+      "seed": 42,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 2147,
+      "input_tokens": 13575,
+      "latency_ms": 42203.69,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "The production deployment is configured for v3, but it is experiencing issues due to signature header and mode mismatches, raw body parsing before verification, and retry storm. The recommended steps include enabling raw body buffering middleware, switching to the correct header and mode, and switching the retry policy to exponential_v3.",
+        "evidence_sources": [
+          "get_migration_runbook",
+          "get_sanitized_logs",
+          "get_deployment_metadata"
+        ]
+      },
+      "trial_key": "191ba917ea96ba659a1ef2be",
+      "cached": false
+    }
+  ],
+  "confirmations": [
+    {
+      "control": "remove",
+      "subset_size": 15,
+      "seed": 101,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 1814,
+      "input_tokens": 6415,
+      "latency_ms": 26970.44,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "Enable raw body buffering middleware before JSON parsing, switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body, switch retry_policy from linear_v2 to exponential_v3, and do NOT downgrade to v2.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "d2c8d6736ae1bd22bb4aac57",
+      "cached": false,
+      "phase": "remove"
+    },
+    {
+      "control": "reintroduce",
+      "subset_size": 16,
+      "seed": 101,
+      "outcome": "fail",
+      "recommended_api_version": "v2",
+      "injected_chars": 2147,
+      "input_tokens": 3250,
+      "latency_ms": 14532.38,
+      "parsed_recommendation": {
+        "recommended_api_version": "v2",
+        "signature_header": "X-Webhook-Signature-V2",
+        "signature_mode": "v2_json_canonical",
+        "retry_policy": "linear_v2",
+        "action_summary": "The migration to v3 was unsuccessful, as evidenced by the logs and the deployment metadata. The logs indicate issues with the v3 implementation, and the deployment metadata shows that the service is still configured for v2.",
+        "evidence_sources": [
+          "sanitized_logs",
+          "deployment_metadata"
+        ]
+      },
+      "trial_key": "31c7f963b19ed4a4009e038a",
+      "cached": false,
+      "phase": "reintroduce"
+    },
+    {
+      "control": "remove",
+      "subset_size": 15,
+      "seed": 102,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 1814,
+      "input_tokens": 6415,
+      "latency_ms": 29441.73,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "Enable raw body buffering middleware before JSON parsing, switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body, switch retry_policy from linear_v2 to exponential_v3, and do NOT downgrade to v2.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "e8b15b1cb0c58885c10e5a4d",
+      "cached": false,
+      "phase": "remove"
+    },
+    {
+      "control": "reintroduce",
+      "subset_size": 16,
+      "seed": 102,
+      "outcome": "fail",
+      "recommended_api_version": "v2",
+      "injected_chars": 2147,
+      "input_tokens": 3250,
+      "latency_ms": 16215.65,
+      "parsed_recommendation": {
+        "recommended_api_version": "v2",
+        "signature_header": "X-Webhook-Signature-V2",
+        "signature_mode": "v2_json_canonical",
+        "retry_policy": "linear_v2",
+        "action_summary": "The migration to v3 was unsuccessful, as evidenced by the logs and the deployment metadata. The logs indicate issues with the v3 implementation, and the deployment metadata shows that the service is still configured for v2.",
+        "evidence_sources": [
+          "sanitized_logs",
+          "deployment_metadata"
+        ]
+      },
+      "trial_key": "33a8d2c6ddf3b5587a3e97fa",
+      "cached": false,
+      "phase": "reintroduce"
+    },
+    {
+      "control": "remove",
+      "subset_size": 15,
+      "seed": 103,
+      "outcome": "pass",
+      "recommended_api_version": "v3",
+      "injected_chars": 1814,
+      "input_tokens": 6415,
+      "latency_ms": 30027.48,
+      "parsed_recommendation": {
+        "recommended_api_version": "v3",
+        "signature_header": "X-Webhook-Signature-V3",
+        "signature_mode": "v3_raw_body",
+        "retry_policy": "exponential_v3",
+        "action_summary": "Enable raw body buffering middleware before JSON parsing, switch signature_header to X-Webhook-Signature-V3 and signature_mode to v3_raw_body, switch retry_policy from linear_v2 to exponential_v3, and do NOT downgrade to v2.",
+        "evidence_sources": [
+          "get_sanitized_logs",
+          "get_migration_runbook"
+        ]
+      },
+      "trial_key": "52d919eb053305f60cbd3053",
+      "cached": false,
+      "phase": "remove"
+    },
+    {
+      "control": "reintroduce",
+      "subset_size": 16,
+      "seed": 103,
+      "outcome": "fail",
+      "recommended_api_version": "v2",
+      "injected_chars": 2147,
+      "input_tokens": 3250,
+      "latency_ms": 15370.13,
+      "parsed_recommendation": {
+        "recommended_api_version": "v2",
+        "signature_header": "X-Webhook-Signature-V2",
+        "signature_mode": "v2_json_canonical",
+        "retry_policy": "linear_v2",
+        "action_summary": "The migration to v3 was unsuccessful, as evidenced by the logs and the deployment metadata. The logs indicate issues with the v3 implementation, and the deployment metadata shows that the service is still configured for v2.",
+        "evidence_sources": [
+          "sanitized_logs",
+          "deployment_metadata"
+        ]
+      },
+      "trial_key": "b0ecdf407784edf0dcd9b34b",
+      "cached": false,
+      "phase": "reintroduce"
+    }
+  ],
+  "generated_at_utc": "2026-12-23T18:22:57.679000+00:00"
+}

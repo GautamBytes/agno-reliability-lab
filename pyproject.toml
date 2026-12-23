@@ -1,0 +1,42 @@
+[project]
+name = "agno-reliability-lab"
+version = "0.3.0"
+description = "Local reliability workbench for Agno 3.3.5: Flight Recorder, Slack Routing Benchmark, and Memory Regression Debugger."
+requires-python = ">=3.12"
+dependencies = [
+    "agno[slack]==3.3.5",
+    "mlx==0.33.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.10.0",
+    "sqlalchemy>=2.0.0",
+    "greenlet>=3.0.0",
+    "aiosqlite>=0.20.0",
+    "httpx>=0.27.0",
+    "numpy>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-socket>=0.7.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["backend", "backend.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"backend.slack_benchmark" = ["blind_review.html"]

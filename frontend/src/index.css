@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #111113;
+    color: #FAFAFA;
+  }
+  * {
+    border-color: #2C2C32;
+  }
+  :focus-visible {
+    outline: 2px solid #FF5C35;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+input[type='range'].agno-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #2C2C32;
+  border-radius: 999px;
+}
+
+input[type='range'].agno-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FF5C35;
+  border: 2px solid #111113;
+  cursor: pointer;
+}
+
+:root { color-scheme: dark; font-variant-numeric: tabular-nums; }
+body { -webkit-font-smoothing: antialiased; }
+.lab-tab { color: #c4c4cd; border: 1px solid transparent; }
+.lab-tab:hover { background: #28282c; color: white; }
+.lab-tab[aria-selected=true] { color: #fff; background: #343439; border-color: #48484f; }
+.lab-tab[aria-selected=true] svg { color: #ff805c; }
+[role=tabpanel] h2 { letter-spacing: -.028em; }
+[role=tabpanel] h3 { letter-spacing: -.014em; }
+[role=tabpanel] { animation: appear .16s ease-out; }
+@keyframes appear { from {opacity: .6; transform: translateY(3px)} to {opacity:1; transform:none} }
+button, a { transition: background-color .15s, color .15s, border-color .15s; }
+button:disabled { cursor: not-allowed; }
+@media(max-width:639px) {
+  .lab-tab { min-height: 36px; }
+  main button, main a[download] { min-height: 32px; }
+}

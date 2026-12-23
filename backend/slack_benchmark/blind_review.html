@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Blind review · Agno Reliability Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.45 system-ui;color:#fafafa;background:#111113}
+body{min-height:620px;height:100dvh;display:flex;flex-direction:column;margin:0 auto;max-width:800px;padding:0 16px}
+main{flex:1;min-height:0;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr) auto minmax(0,1fr)}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header{padding:12px 0;border-bottom:1px solid #35353b}
+h1{font-size:clamp(21px,4vw,28px);margin:8px 0 4px}
+h2{font-size:14px;color:#b4b4be;margin:7px 0 4px}
+p{margin:4px 0 10px;color:#c3c3ca}
+progress{width:100%;height:7px;accent-color:#ff5c35}
+small,#saved{font-size:13px;color:#b4b4be}
+button,select{font:inherit;font-weight:550;font-size:14px;padding:8px 12px;background:#202025;border:1px solid #3c3c44;color:inherit;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:enabled:hover,select:hover{border-color:#ff7b5c}
+button[aria-pressed=true],#save{background:#ff5c35;color:#111113;border-color:transparent}
+article{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:10px 14px;border-left:2px solid #48484d;margin-bottom:6px}
+article strong{display:block;font-size:13px;color:#b4b4be;margin-bottom:4px}
+#prior{overflow:auto;background:#18181b}
+#current{overflow:auto}
+#current article{background:#212124;border:1px solid #414144;border-radius:8px;font-size:16px}
+#current strong,header strong{color:#ff8569}
+footer{background:#111113;padding:10px 0 16px;border-top:1px solid #35353b}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#choices button{padding:12px 4px}
+nav{margin:8px 0}
+#attest{display:block;margin:8px 0 14px}
+#attest[hidden]{display:none}
+#warning{color:#fbbf24}
+@media(min-width:760px){
+  body{max-width:1120px}
+  main{grid-template-columns:45% 1fr;column-gap:16px;grid-template-rows:auto auto auto auto minmax(0,1fr)}
+  main>:is(h1,p,nav){grid-column:1/-1}
+  #prior,#current{grid-row:5}
+  #current{grid-column:2}
+  main h2:last-of-type{grid-row:4;grid-column:2}
+}
+@media(max-width:520px){button,select{font-size:13px;padding:8px 7px}body{padding:0 10px}header{padding:10px 0}#choices{gap:5px}#choices button{font-size:12px}}
+</style>
+<header><strong>Agno Reliability Lab</strong><small>Blind review · Public support threads</small></header>
+<main>
+<h1>Should the assistant reply?</h1>
+<p>Use only the messages below. Answer a request for help or an unresolved problem. Skip a resolved issue, thanks or side conversation. Choose ambiguous if the evidence is unclear.</p>
+<nav aria-label="Review progress">
+<select id="jump" aria-label="Jump to reply"></select>
+<span id="count" role="status"></span>
+<progress id="progress" aria-label="Replies reviewed"></progress>
+</nav>
+<h2>Earlier messages <small id="priorHint"></small></h2>
+<section id="prior" aria-label="Earlier messages" tabindex="0"></section>
+<h2>New reply <small id="currentHint"></small></h2>
+<section id="current" tabindex="0" aria-live="polite"></section>
+</main>
+<footer>
+<div id="choices">
+<button type="button" data-label="needs_reply">1 · Reply</button>
+<button type="button" data-label="no_reply">2 · Skip</button>
+<button type="button" data-label="ambiguous">3 · Ambiguous</button>
+</div>
+<nav aria-label="Navigate replies">
+<button id="previous">← Previous</button>
+<span id="saved"></span>
+<button id="next">Next →</button>
+</nav>
+<label id="attest" hidden><input type="checkbox" id="confirm"> I personally reviewed every reply without seeing its automated label or model score.</label>
+<div class="row">
+<button id="restore">Load saved JSON</button>
+<input id="file" type="file" accept=".json" hidden>
+<button id="save">Export progress</button>
+</div>
+<p id="warning" role="alert"></p>
+<small>Answers stay in this browser. Export a backup before changing devices. No messages are sent.</small>
+</footer>
+<script type="application/json" id="data">__PACKET__</script>
+<script>
+const el = id => document.getElementById(id);
+const {packet,cases} = JSON.parse(el('data').textContent);
+const key = 'agno-review-' + packet;
+const buttons = [...document.querySelectorAll('[data-label]')];
+const options = buttons.map(button => button.dataset.label);
+let answers = cases.map(() => null);
+let index = 0;
+function decode(data) {
+  const parsed = JSON.parse(data);
+  if (parsed.packet !== packet || !Array.isArray(parsed.answers) || parsed.answers.length !== cases.length ||
+      parsed.answers.some(a => a !== null && !options.includes(a))) throw Error('Invalid review file');
+  return parsed.answers;
+}
+function persist() {
+  try {
+    localStorage.setItem(key,JSON.stringify({packet,answers}));
+    el('saved').textContent = 'Saved locally';
+  } catch {
+    el('saved').textContent = 'Export to save';
+  }
+}
+function message({speaker,text}) {
+  const article = document.createElement('article');
+  const name = document.createElement('strong');
+  name.textContent = speaker;
+  article.append(name,document.createTextNode(text));
+  return article;
+}
+function hints() {
+  const prior = el('prior');
+  const current = el('current');
+  el('priorHint').textContent = prior.scrollTop > 1 ? '· Scroll up for earlier messages' : '';
+  el('currentHint').textContent = current.scrollTop + current.clientHeight < current.scrollHeight - 1 ?
+    '· Scroll down for more' : '';
+}
+el('prior').onscroll = el('current').onscroll = hints;
+window.addEventListener('resize',hints);
+function show(i) {
+  index = i;
+  const done = answers.filter(Boolean).length;
+  const complete = done === cases.length;
+  el('count').textContent = done + ' / ' + cases.length + ' reviewed';
+  el('progress').max = cases.length;
+  el('progress').value = done;
+  el('jump').replaceChildren(...answers.map((a,j) => new Option('Reply ' + (j+1) + (a ? ' ✓' : ''), j)));
+  el('jump').value = i;
+  el('prior').replaceChildren(...cases[i].prior.map(message));
+  el('prior').scrollTop = el('prior').scrollHeight;
+  el('current').replaceChildren(message(cases[i].current));
+  el('current').scrollTop = 0;
+  buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.label === answers[i]));
+  el('previous').disabled = i === 0;
+  el('next').disabled = i === cases.length - 1;
+  el('attest').hidden = !complete;
+  el('save').textContent = complete ? 'Export decisions' : 'Export progress';
+  el('save').disabled = complete && !el('confirm').checked;
+  window.scrollTo(0,0);
+  hints();
+}
+function mark(label) {
+  answers[index] = label;
+  el('confirm').checked = false;
+  persist();
+  const next = answers.indexOf(null,index + 1);
+  show(next >= 0 ? next : answers.includes(null) ? answers.indexOf(null) : index);
+}
+buttons.forEach(button => button.onclick = () => mark(button.dataset.label));
+el('jump').onchange = event => show(Number(event.target.value));
+el('previous').onclick = () => show(index - 1);
+el('next').onclick = () => show(index + 1);
+el('confirm').onchange = event => el('save').disabled = !event.target.checked;
+document.addEventListener('keydown',event => {
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, select')) return;
+  if (['1','2','3'].includes(event.key)) mark(options[Number(event.key)-1]);
+  if (event.key === 'ArrowLeft' && index > 0) show(index - 1);
+  if (event.key === 'ArrowRight' && index < cases.length - 1) show(index + 1);
+});
+el('save').onclick = () => {
+  const payload = {packet,answers,self_attested:el('confirm').checked};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+  a.download = payload.self_attested ? 'agno-review-50.json' : 'agno-review-progress.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),1000);
+};
+el('restore').onclick = () => el('file').click();
+el('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const saved = decode(await file.text());
+    if (answers.some(Boolean) && !window.confirm('Replace the answers in this browser with the saved version?')) return;
+    answers = saved;
+    el('confirm').checked = false;
+    el('warning').textContent = '';
+    persist();
+    show(answers.includes(null) ? answers.indexOf(null) : answers.length-1);
+  } catch {
+    el('warning').textContent = 'This file does not match the current review.';
+  } finally {
+    event.target.value = '';
+  }
+};
+try {
+  const saved = localStorage.getItem(key);
+  if (saved) answers = decode(saved);
+} catch {
+  el('warning').textContent = 'Could not restore local progress. Use a saved JSON file.';
+}
+show(answers.includes(null) ? answers.indexOf(null) : answers.length-1);
+</script>
+</html>

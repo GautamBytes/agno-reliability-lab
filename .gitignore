@@ -1,0 +1,42 @@
+# Python & venv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local caches (kept inside project)
+.cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Ephemeral runtime DBs
+data/runtime/
+*.db
+*.sqlite
+*.sqlite3
+
+# Demo recording guide & proof artifacts (local ignored folder)
+demo-proof/
+
+# OS
+.DS_Store
+.env
+*.egg-info/
+build/
+data/memory/trial_cache*.json
+data/pinned_model_manifest.json
+data/slack/raw_github_threads_cache.json
+data/slack/human_reviews.json
+data/slack/slack_reviewed_snapshot*.json
+agno-review-*.json
+Agno-Blind-Review.html
+.env.*
+*.log
+.venv-*/
+
+# Local progress notes duplicate the public README and generated results
+/STATUS.md
+/FINAL-REPORT.md
+/UPGRADE-REPORT.md
